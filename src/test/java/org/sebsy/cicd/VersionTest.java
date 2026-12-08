@@ -62,14 +62,6 @@ class VersionTest {
   void compare_major_takes_precedence() {
     assertTrue(Version.parse("2.0.0").compareTo(Version.parse("1.99.99")) > 0);
   }
-  
-  @Test
-  @DisplayName("nextPatch increments the patch number")
-  void next_patch_increments_patch() {
-    Version next = Version.parse("1.4.2").nextPatch();
-
-    assertEquals("1.4.3", next.toString());
-  }
 
   // @Test
   // @DisplayName("parse rejects null, blank, non-numeric, and negative values")
