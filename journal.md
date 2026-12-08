@@ -32,3 +32,10 @@ Quand le réglage vaut 25, la branche `build(25)` compile encore.
 
 # L'artifact
 
+Appel de `curl http://localhost:8080/version` après avoir lancé `java -jar` :
+
+```json
+{
+  "version":"0.1.0-SNAPSHOT"
+}
+```
