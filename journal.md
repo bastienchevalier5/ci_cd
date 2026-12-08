@@ -92,3 +92,12 @@ Vu qu'on est à 66% de couverture, le build ne passera pas.
 
 # L'analyse statique, bloquante
 
+Erreur lors de la Pull Request :
+
+```bash
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0:check (validate-style) on project demo-cicd: Failed during checkstyle execution: Failed during checkstyle configuration: unable to parse configuration stream - Element type "violationSeverity" must be declared.
+```
+
+Lien de la run :
+
+https://github.com/bastienchevalier5/ci_cd/actions/runs/48092363420/job/147569128600?pr=1
