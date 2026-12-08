@@ -39,3 +39,14 @@ Appel de `curl http://localhost:8080/version` après avoir lancé `java -jar` :
   "version":"0.1.0-SNAPSHOT"
 }
 ```
+
+Après avoir mis un dossier qui existe pas :
+
+```bash
+Warning: No files were found with the provided path: envoi/demo-cicd-*.jar. No artifacts will be uploaded.
+```
+
+Le job reste vert et il n'y a pas d'artifacts dans le run.
+
+# Le badge
+
