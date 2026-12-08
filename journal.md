@@ -22,3 +22,13 @@ Cache hit occurred on the primary key setup-java-Linux-x64-maven-d487742443d557c
 
 # La matrice
 
+Messagge d'erreur :
+
+```bash
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported
+```
+
+Quand le réglage vaut 25, la branche `build(25)` compile encore.
+
+# L'artifact
+
