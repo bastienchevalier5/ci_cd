@@ -52,7 +52,7 @@ class VersionTest {
   void parse_accepts_all_zeros() {
     Version version = Version.parse("0.0.0");
 
-    assertEquals(0, version.major());
+    assertEquals(99, version.major());
     assertEquals(0, version.minor());
     assertEquals(0, version.patch());
   }
