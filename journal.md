@@ -101,3 +101,6 @@ Erreur lors de la Pull Request :
 Lien de la run :
 
 https://github.com/bastienchevalier5/ci_cd/actions/runs/48092363420/job/147569128600?pr=1
+
+# La règle qui refuse la fusion
+
