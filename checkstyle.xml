@@ -15,5 +15,5 @@
     <module name="NeedBraces"/>
     <module name="EqualsHashCode"/>
   </module>
-  <violationSeverity>warning</violationSeverity>
+  
 </module>
