@@ -113,7 +113,7 @@ https://github.com/bastienchevalier5/ci_cd/actions/runs/48092363420/job/14756912
 | contexte avant `.dockerignore` (étape 5)      | 2B       |
 | contexte après `.dockerignore`                | 613B       |
 | premier build en CI (étape 7)                 | 2min       |
-| second build en CI                            |        |
+| second build en CI                            | 37s       |
 | visibilité du paquet à sa création (étape 12) |        |
 
 Modification d'une ligne dans App.java (sous src/) :
