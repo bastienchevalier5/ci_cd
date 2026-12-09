@@ -101,3 +101,58 @@ Erreur lors de la Pull Request :
 Lien de la run :
 
 https://github.com/bastienchevalier5/ci_cd/actions/runs/48092363420/job/147569128600?pr=1
+
+# TP9
+
+# L'image, en local
+
+| Mesure                                        | Valeur |
+| --------------------------------------------- | ------ |
+| taille de `demo-cicd:local` (étape 3)         | 109MB       |
+| taille de `maven:3.9-eclipse-temurin-25`      | 181MB       |
+| contexte avant `.dockerignore` (étape 5)      | 2B       |
+| contexte après `.dockerignore`                | 613B       |
+| premier build en CI (étape 7)                 |        |
+| second build en CI                            |        |
+| visibilité du paquet à sa création (étape 12) |        |
+
+Modification d'une ligne dans App.java (sous src/) :
+
+Les couches WORKDIR /app, COPY pom.xml . et RUN mvn -B dependency:go-offline restent CACHED (le pom.xml n'a pas bougé, les dépendances Maven ne sont pas re-téléchargées).
+
+Première instruction non cachée : `COPY src ./src` (étape [build 5/6]), suivie de RUN mvn -B clean package -DskipTests ([build 6/6]) puis du COPY --from=build de l'étage final.
+
+```bash
+ => [build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fb  0.0s
+ => => resolve docker.io/library/maven:3.9-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67  0.0s
+ => [internal] load build context                                                                                                0.0s
+ => => transferring context: 3.23kB                                                                                              0.0s
+ => [stage-1 1/3] FROM docker.io/library/eclipse-temurin:25-jre-noble@sha256:22979b66470fe2b26bfe2716793388ddcc131cc6965772f1d0  0.0s
+ => => resolve docker.io/library/eclipse-temurin:25-jre-noble@sha256:22979b66470fe2b26bfe2716793388ddcc131cc6965772f1d0383c8154  0.0s
+ => CACHED [build 2/6] WORKDIR /app                                                                                              0.0s
+ => CACHED [build 3/6] COPY pom.xml .                                                                                            0.0s
+ => CACHED [build 4/6] RUN mvn -B dependency:go-offline                                                                          0.0s
+ => [build 5/6] COPY src ./src                                                                                                   0.0s
+ => [build 6/6] RUN mvn -B clean package -DskipTests                                                                             5.2s
+```
+
+Modification dans pom.xml :
+
+Seul WORKDIR /app reste CACHED.
+
+Première instruction non cachée : `COPY pom.xml .` (étape `[build 3/6])`, ce qui invalide en cascade `RUN mvn -B dependency:go-offline` (`[build 4/6]`), `COPY src ./src` (`[build 5/6]`), `RUN mvn -B clean package -DskipTests` (`[build 6/6]`) et la copie finale.
+
+```bash
+ => [build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fb  0.0s
+ => => resolve docker.io/library/maven:3.9-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67  0.0s
+ => [internal] load build context                                                                                                0.0s
+ => => transferring context: 7.54kB                                                                                              0.0s
+ => CACHED [build 2/6] WORKDIR /app                                                                                              0.0s
+ => [build 3/6] COPY pom.xml .                                                                                                   0.1s
+ => [build 4/6] RUN mvn -B dependency:go-offline                                                                                53.2s
+ => [build 5/6] COPY src ./src                                                                                                   0.2s
+ => [build 6/6] RUN mvn -B clean package -DskipTests                                                                             6.4s
+```
+
+# L'image dans la CI
+

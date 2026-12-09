@@ -1,12 +1,14 @@
 package org.sebsy.cicd;
 
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
 
 /**
  * The demo service: two endpoints, no framework, one logging dependency.
@@ -27,7 +29,7 @@ public final class App {
     server.createContext("/health", App::health);
     server.createContext("/version", exchange -> respond(exchange, 200, "{\"version\":\"" + version() + "\"}"));
     server.start();
-    LOG.info("demo-cicd {} listening on :{}", version(), port);
+    LOG.info("DEMO-CICD {} listening on :{}", version(), port);
   }
 
   /**
