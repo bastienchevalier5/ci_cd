@@ -171,3 +171,18 @@ Error: Process completed with exit code 1.
 - **Tag présent :** `main` (accompagné de 2 manifestes sans tag `sha256:fb9275...` et `sha256:48a900...` générés par l'index OCI et l'attestation de build).
 - **Tag qui désignera une autre image après la prochaine fusion sur `main` :** `main`, c'est un tag mutable qui sera automatiquement réaffecté au digest de la nouvelle image construite lors du prochain `push` sur `main` (l'ancienne image deviendra alors une version sans tag, identifiable uniquement par son empreinte `sha256:...`).
 
+
+## TP10
+
+# Le scan qui trouve
+
+`git ls-remote --tags https://github.com/aquasecurity/trivy-action 'v0.36.0*'` :
+
+```bash
+a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8        refs/tags/v0.36.0
+ed142fd0673e97e23eac54620cfb913e5ce36c25        refs/tags/v0.36.0^{}
+```
+
+La première ligne (`refs/tags/v0.36.0`) désigne l'objet tag annoté créé par Git, et non un commit..
+
+La seconde ligne (`refs/tags/v0.36.0^{}`) désigne le commit réel vers lequel pointe ce tag annoté (le suffixe `^{}` correspond au déréférencement du tag en Git)..
