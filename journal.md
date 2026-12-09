@@ -112,7 +112,7 @@ https://github.com/bastienchevalier5/ci_cd/actions/runs/48092363420/job/14756912
 | taille de `maven:3.9-eclipse-temurin-25`      | 181MB       |
 | contexte avant `.dockerignore` (étape 5)      | 2B       |
 | contexte après `.dockerignore`                | 613B       |
-| premier build en CI (étape 7)                 | 45s       |
+| premier build en CI (étape 7)                 | 2min       |
 | second build en CI                            |        |
 | visibilité du paquet à sa création (étape 12) |        |
 
