@@ -154,5 +154,16 @@ Première instruction non cachée : `COPY pom.xml .` (étape `[build 3/6])`, ce 
  => [build 6/6] RUN mvn -B clean package -DskipTests                                                                             6.4s
 ```
 
-# L'image dans la CI
+# Vérifier avant de publier
+
+Logs de l'erreur du test Smoke :
+
+```bash
+curl: (22) The requested URL returned error: 503
+Error: /health KO
+Error: Process completed with exit code 1.
+```
+
+# Publier sur GHCR
+
 
