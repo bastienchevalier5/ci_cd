@@ -113,8 +113,8 @@ https://github.com/bastienchevalier5/ci_cd/actions/runs/48092363420/job/14756912
 | contexte avant `.dockerignore` (étape 5)      | 2B       |
 | contexte après `.dockerignore`                | 613B       |
 | premier build en CI (étape 7)                 | 2min       |
-| second build en CI                            |        |
-| visibilité du paquet à sa création (étape 12) |        |
+| second build en CI                            | 37s       |
+| visibilité du paquet à sa création (étape 12) | Public       |
 
 Modification d'une ligne dans App.java (sous src/) :
 
@@ -154,5 +154,20 @@ Première instruction non cachée : `COPY pom.xml .` (étape `[build 3/6])`, ce 
  => [build 6/6] RUN mvn -B clean package -DskipTests                                                                             6.4s
 ```
 
-# L'image dans la CI
+# Vérifier avant de publier
+
+Logs de l'erreur du test Smoke :
+
+```bash
+curl: (22) The requested URL returned error: 503
+Error: /health KO
+Error: Process completed with exit code 1.
+```
+
+# Publier sur GHCR
+
+## Publication sur GHCR (onglet Packages)
+
+- **Tag présent :** `main` (accompagné de 2 manifestes sans tag `sha256:fb9275...` et `sha256:48a900...` générés par l'index OCI et l'attestation de build).
+- **Tag qui désignera une autre image après la prochaine fusion sur `main` :** `main`, c'est un tag mutable qui sera automatiquement réaffecté au digest de la nouvelle image construite lors du prochain `push` sur `main` (l'ancienne image deviendra alors une version sans tag, identifiable uniquement par son empreinte `sha256:...`).
 
