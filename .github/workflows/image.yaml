@@ -48,7 +48,7 @@ jobs:
       - name: Scan de l'image
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
-            image-ref: ghcr.io/${{ github.repository }}:${{ github.sha }}
+            image-ref: ${{ env.IMAGE }}:ci
             exit-code: '0'
             severity: 'HIGH,CRITICAL'
 
