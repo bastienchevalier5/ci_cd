@@ -1,4 +1,0 @@
-# CVE-2026-XXXXX — chromium livré par l'image de base.
-# Non exposé : jamais lancé comme navigateur dans ce conteneur.
-CVE-2021-44228
-// ✗ Ce qu'on n'écrit JAMAIS : « les CVE de la base, c'est pas grave »
