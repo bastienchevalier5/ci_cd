@@ -222,7 +222,7 @@ Dans le `pom.xml`, la dépendance JUnit est déclarée avec `<scope>test</scope>
 Elle n'est donc pas incluse dans le JAR livrable et `cyclonedx-maven-plugin` l'écarte par défaut  pour ne lister que les bibliothèques effectivement livrées.
 
 
-# TP11
+## TP11
 
 # La release PR
 
@@ -259,3 +259,8 @@ Après avoir fusionner en squash :
 
 - Exécution de `image.yml` sur le tag `v1.0.0` : Non, `image.yml` ne s'est pas lancé sur le tag `v1.0.0`
 - Jeton ayant poussé le tag : `GITHUB_TOKEN`, utilisé par le job release (release-please), ce qui empêche la création du tag de déclencher un autre workflow GitHub Actions.
+
+## TP12
+
+# L'environnement protégé
+
