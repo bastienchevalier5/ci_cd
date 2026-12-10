@@ -198,3 +198,6 @@ Trivy annonce 6 vulnérabilités (4 HIGH, 2 CRITICAL), réparties sur deux cible
 - Image OS (ubuntu 24.04) : Total: 3 (HIGH: 3, CRITICAL: 0)
 - Application (Java (jar)) : Total: 3 (HIGH: 1, CRITICAL: 2)
 
+# Corriger ce qui est à vous
+
+Oui, le scan repassera en vert car on a corriger la version de log4j.
