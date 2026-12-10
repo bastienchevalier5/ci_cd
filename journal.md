@@ -256,3 +256,6 @@ Après avoir fusionner en squash :
 
 * breaking api change ([#22](https://github.com/bastienchevalier5/ci_cd/issues/22))
 ```
+
+- Exécution de `image.yml` sur le tag `v1.0.0` : Non, `image.yml` ne s'est pas lancé sur le tag `v1.0.0`
+- Jeton ayant poussé le tag : `GITHUB_TOKEN`, utilisé par le job release (release-please), ce qui empêche la création du tag de déclencher un autre workflow GitHub Actions.
