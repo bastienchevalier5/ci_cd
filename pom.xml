@@ -22,7 +22,7 @@
     <surefire.version>3.6.0</surefire.version>
     <jar.version>3.5.1</jar.version>
     <shade.version>3.6.2</shade.version>
-    <jacoco.version>0.8.15</jacoco.version>
+    <jacoco.version>0.8.16</jacoco.version>
     <!-- Deliberately outdated: TP 10 needs a real CVE to find (Log4Shell). See the README. -->
     <log4j.version>2.26.1</log4j.version>
     <checkstyle.version>3.6.0</checkstyle.version>
