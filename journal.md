@@ -228,6 +228,31 @@ Elle n'est donc pas incluse dans le JAR livrable et `cyclonedx-maven-plugin` l'�
 
 | PR fusionnée | Version attendue (heure) | Version proposée |
 | ------------ | ------------------------ | ---------------- |
-| `fix: …`     | `0.1.1` (11h51)                         |                  |
-| `feat: …`    |                          |                  |
-| `feat!: …`   |                          |                  |
+| `fix: …`     | `0.1.1` (12h15)                         | `0.1.1`                 |
+| `feat: …`    | `0.2.0` (12h20)                         | `0.2.0`                 |
+| `feat!: …`   | `1.0.0`(12h30)                         | `1.0.0`                 |
+
+
+# Publier, et le mur du `GITHUB_TOKEN`
+
+Dans la release PR, il y a 0 checks et si on la ferme et la réouvre nous-mêmes on passe à 3 checks :
+
+- `build (21)` issu de `ci.yml`
+- `build (25)` issu de `ci.yml`
+- `Build Docker image` issu de `image.yml`
+
+Après avoir fusionner en squash :
+
+- Nom du tag : `v1.0.0`
+- Premières lignes de `CHANGELOG.md` :
+
+```markdown
+# Changelog
+
+## [1.0.0](https://github.com/bastienchevalier5/ci_cd/compare/v0.1.0...v1.0.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* breaking api change ([#22](https://github.com/bastienchevalier5/ci_cd/issues/22))
+```
