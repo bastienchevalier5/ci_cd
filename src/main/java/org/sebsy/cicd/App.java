@@ -54,7 +54,7 @@ public final class App {
     return Integer.parseInt(raw.strip());
   }
 
-  /** The jar manifest holds the version; a run from the IDE has none, hence the fallback. */
+  /** The jar manifest holds the Version; a run from the IDE has none, hence the fallback. */
   static String version() {
     String fromManifest = App.class.getPackage().getImplementationVersion();
     return fromManifest != null ? fromManifest : "dev";
