@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/bastienchevalier5/ci_cd/compare/v1.0.0...v1.0.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* Second job image dans release.yml ([#23](https://github.com/bastienchevalier5/ci_cd/issues/23)) ([047e3af](https://github.com/bastienchevalier5/ci_cd/commit/047e3afc7aef410504a3256f763ebdcf13da960a))
+
 ## [1.0.0](https://github.com/bastienchevalier5/ci_cd/compare/v0.1.0...v1.0.0) (2026-12-10)
 
 
