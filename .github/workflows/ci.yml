@@ -36,6 +36,14 @@ jobs:
       - name: Build and verify
         run: mvn -B verify
 
+      - name: Upload SBOM (CycloneDX)
+        if: matrix.java == '25'
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbom
+          path: target/bom.json
+          if-no-files-found: error
+
       - name: Publish test report
         uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a  # v3.2.0
         if: always()
