@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/bastienchevalier5/ci_cd/compare/v1.0.1...v1.0.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* Petite modif ([#25](https://github.com/bastienchevalier5/ci_cd/issues/25)) ([d81e53f](https://github.com/bastienchevalier5/ci_cd/commit/d81e53fb7100c54ac4f2c426e14497efd4367e92))
+
 ## [1.0.1](https://github.com/bastienchevalier5/ci_cd/compare/v1.0.0...v1.0.1) (2026-12-10)
 
 
