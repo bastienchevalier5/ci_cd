@@ -1,0 +1,44 @@
+name: Déploiement
+
+on:
+    workflow_dispatch:
+        inputs:
+            tag: 
+                description: 'Version de l image à déployer (sans v, ex: 1.0.1)'
+                required: true
+                type: string
+
+permissions:
+    contents: read
+    packages: read
+
+jobs:
+  deploy:
+    name: Deploy to production
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://ghcr.io/${{ github.repository }}:${{ inputs.tag }}
+    permissions:
+      contents: read
+      packages: read
+      issues: write
+    steps:
+      - name: Image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:${{ inputs.tag }}" >> "$GITHUB_ENV"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 #v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull and verify release image
+        run: |
+          docker pull "$IMAGE"
+          docker run -d --name app -p 8080:8080 "$IMAGE"
+          for i in $(seq 1 15); do curl -fs localhost:8080/health && break || sleep 1; done
+          curl -fsS http://localhost:8080/health | grep -q '"UP"' \
+            || { docker logs app; echo "::error::/health KO"; exit 1; }
+          docker rm -f app
