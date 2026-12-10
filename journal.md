@@ -185,7 +185,7 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25        refs/tags/v0.36.0^{}
 
 La première ligne (`refs/tags/v0.36.0`) désigne l'objet tag annoté créé par Git, et non un commit..
 
-La seconde ligne (`refs/tags/v0.36.0^{}`) désigne le commit réel vers lequel pointe ce tag annoté (le suffixe `^{}` correspond au déréférencement du tag en Git)..
+La seconde ligne (`refs/tags/v0.36.0^{}`) désigne le commit réel vers lequel pointe ce tag annoté (le suffixe `^{}` correspond au déréférencement du tag en Git).
 
 CVE la plus grave :
 

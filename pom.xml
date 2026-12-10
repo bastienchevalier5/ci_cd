@@ -24,7 +24,7 @@
     <shade.version>3.6.2</shade.version>
     <jacoco.version>0.8.15</jacoco.version>
     <!-- Deliberately outdated: TP 10 needs a real CVE to find (Log4Shell). See the README. -->
-    <log4j.version>2.15.0</log4j.version>
+    <log4j.version>2.26.1</log4j.version>
     <checkstyle.version>3.6.0</checkstyle.version>
     <spotbugs.version>4.10.4.1</spotbugs.version>
   </properties>
@@ -58,8 +58,8 @@
         <version>${surefire.version}</version>
       </plugin>
 
-      <!-- The manifest carries the main class and the version: `java -jar` works, and the
-           deployed container can answer /version with the tag it was built from. -->
+      <!-- The manifest carries the main class and the version: `java -jar` works, and the 
+      deployed container can answer /version with the tag it was built from. -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-jar-plugin</artifactId>
@@ -183,6 +183,20 @@
             <phase>verify</phase>
             <goals>
               <goal>check</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.cyclonedx</groupId>
+        <artifactId>cyclonedx-maven-plugin</artifactId>
+        <version>2.9.3</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>makeAggregateBom</goal>
             </goals>
           </execution>
         </executions>
