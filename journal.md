@@ -185,7 +185,7 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25        refs/tags/v0.36.0^{}
 
 La première ligne (`refs/tags/v0.36.0`) désigne l'objet tag annoté créé par Git, et non un commit..
 
-La seconde ligne (`refs/tags/v0.36.0^{}`) désigne le commit réel vers lequel pointe ce tag annoté (le suffixe `^{}` correspond au déréférencement du tag en Git)..
+La seconde ligne (`refs/tags/v0.36.0^{}`) désigne le commit réel vers lequel pointe ce tag annoté (le suffixe `^{}` correspond au déréférencement du tag en Git).
 
 CVE la plus grave :
 
@@ -199,4 +199,11 @@ Trivy annonce 6 vulnérabilités (4 HIGH, 2 CRITICAL), réparties sur deux cible
 - Application (Java (jar)) : Total: 3 (HIGH: 1, CRITICAL: 2)
 
 # Corriger ce qui est à vous
+
+Oui, le scan repassera en vert car on a corriger la version de log4j.
+
+Après avoir mis la CVE affichée plus haut dans un .trivyignore, elle n'apparaît plus dans le rapport.
+
+# Epingler la chaîne
+
 
