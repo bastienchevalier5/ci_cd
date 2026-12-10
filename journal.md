@@ -229,5 +229,5 @@ Elle n'est donc pas incluse dans le JAR livrable et `cyclonedx-maven-plugin` l'�
 | PR fusionnée | Version attendue (heure) | Version proposée |
 | ------------ | ------------------------ | ---------------- |
 | `fix: …`     | `0.1.1` (12h15)                         | `0.1.1`                 |
-| `feat: …`    | `0.2.0` (12h20)                         |                  |
-| `feat!: …`   |                          |                  |
+| `feat: …`    | `0.2.0` (12h20)                         | `0.2.0`                 |
+| `feat!: …`   | `1.0.0`(12h30)                         |                  |
