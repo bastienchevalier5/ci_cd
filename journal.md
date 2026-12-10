@@ -200,3 +200,23 @@ Trivy annonce 6 vulnérabilités (4 HIGH, 2 CRITICAL), réparties sur deux cible
 
 # Corriger ce qui est à vous
 
+Oui, le scan repassera en vert car on a corriger la version de log4j.
+
+Après avoir mis la CVE affichée plus haut dans un .trivyignore, elle n'apparaît plus dans le rapport.
+
+# Le SBOM
+
+Ligne `purl` de `log4j` dans `bom.json` :
+
+```json
+"purl" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.26.1?type=jar"
+```
+
+Il y a 2 composants :
+
+- `log4j-core`
+- `log4j-api`
+
+Dans le `pom.xml`, la dépendance JUnit est déclarée avec `<scope>test</scope>`. 
+
+Elle n'est donc pas incluse dans le JAR livrable et `cyclonedx-maven-plugin` l'écarte par défaut  pour ne lister que les bibliothèques effectivement livrées.
