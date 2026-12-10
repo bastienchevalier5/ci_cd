@@ -204,6 +204,6 @@ Oui, le scan repassera en vert car on a corriger la version de log4j.
 
 Après avoir mis la CVE affichée plus haut dans un .trivyignore, elle n'apparaît plus dans le rapport.
 
-# Epingler la chaîne
+# Le SBOM
 
 
