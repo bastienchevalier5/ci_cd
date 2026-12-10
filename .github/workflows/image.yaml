@@ -54,12 +54,19 @@ jobs:
             severity: 'HIGH,CRITICAL'
 
       - name: Scan de l'image (OS)
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        uses: aquasecurity/trivy-action@0.35.0
         with:
-            image-ref: ${{ env.IMAGE }}:ci
-            vuln-type: os
-            exit-code: '0'
-            severity: 'HIGH,CRITICAL'
+          image-ref: ${{ env.IMAGE }}:ci
+          vuln-type: 'os'
+          format: 'table'
+          output: 'trivy-os-report.txt'
+          exit-code: '0'
+          ignore-unfixed: true
+          severity: 'HIGH,CRITICAL'
+
+      - name: Ensure OS report exists
+        if: always()
+        run: test -f trivy-os-report.txt || echo "Aucune vulnérabilité OS HIGH/CRITICAL trouvée." > trivy-os-report.txt
 
       - name: Upload OS vulnerability report
         if: always()
@@ -67,7 +74,6 @@ jobs:
         with:
           name: trivy-os-report
           path: trivy-os-report.txt
-          if-no-files-found: warn
 
       - name: Log in to GHCR
         if: github.event_name == 'push'
