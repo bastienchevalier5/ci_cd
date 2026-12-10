@@ -201,3 +201,9 @@ Trivy annonce 6 vulnérabilités (4 HIGH, 2 CRITICAL), réparties sur deux cible
 # Corriger ce qui est à vous
 
 Oui, le scan repassera en vert car on a corriger la version de log4j.
+
+Après avoir mis la CVE affichée plus haut dans un .trivyignore, elle n'apparaît plus dans le rapport.
+
+# Epingler la chaîne
+
+
