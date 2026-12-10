@@ -220,3 +220,14 @@ Il y a 2 composants :
 Dans le `pom.xml`, la dépendance JUnit est déclarée avec `<scope>test</scope>`. 
 
 Elle n'est donc pas incluse dans le JAR livrable et `cyclonedx-maven-plugin` l'écarte par défaut  pour ne lister que les bibliothèques effectivement livrées.
+
+
+# TP11
+
+# La release PR
+
+| PR fusionnée | Version attendue (heure) | Version proposée |
+| ------------ | ------------------------ | ---------------- |
+| `fix: …`     | `0.1.1` (11h51)                         |                  |
+| `feat: …`    |                          |                  |
+| `feat!: …`   |                          |                  |

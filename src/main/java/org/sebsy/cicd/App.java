@@ -11,7 +11,7 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
 /**
- * The demo service: two endpoints, no framework, one logging dependency.
+ * The demo service: 2 endpoints, no framework, one logging dependency.
  *
  * <p>{@code /health} is what a deployment probes, {@code /version} is what proves WHICH build is
  * running — the difference between a rollback that worked and one that looks like it did.
