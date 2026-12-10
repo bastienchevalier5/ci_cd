@@ -185,4 +185,22 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25        refs/tags/v0.36.0^{}
 
 La première ligne (`refs/tags/v0.36.0`) désigne l'objet tag annoté créé par Git, et non un commit..
 
+<<<<<<< Updated upstream
 La seconde ligne (`refs/tags/v0.36.0^{}`) désigne le commit réel vers lequel pointe ce tag annoté (le suffixe `^{}` correspond au déréférencement du tag en Git)..
+=======
+La seconde ligne (`refs/tags/v0.36.0^{}`) désigne le commit réel vers lequel pointe ce tag annoté (le suffixe `^{}` correspond au déréférencement du tag en Git).
+
+CVE la plus grave :
+
+| Librairie | Vulnérabilité | Severité | Statut | Version installée | Version fix | Titre |
+-----------|---------------|----------|--------|-------------------|-------------|-
+| org.apache.logging.log4j:log4j-core (app.jar) | CVE-2021-44228 | CRITICAL | fixed | 2.14.1 | 2.15.0, 2.3.1, 2.12.2 | log4j-core: Remote code execution in Log4j 2.x when logs
+
+Trivy annonce 6 vulnérabilités (4 HIGH, 2 CRITICAL), réparties sur deux cibles :
+
+- Image OS (ubuntu 24.04) : Total: 3 (HIGH: 3, CRITICAL: 0)
+- Application (Java (jar)) : Total: 3 (HIGH: 1, CRITICAL: 2)
+
+# Corriger ce qui est à vous
+
+>>>>>>> Stashed changes
